@@ -1,0 +1,91 @@
+{
+  "_comment": "This is the seed database for Meridian. On first load, app.js reads this shape and copies it into the browser's localStorage under the key 'meridian-data'. From then on, the app reads and writes localStorage — this file is only the starting point and a reference for the schema. Use the Export button in the app to save your live data back out to a .json file that matches this same shape, and Import to load one back in.",
+
+  "categories": [
+    { "id": "cat-work",    "name": "Work",          "color": "#2F6D5B" },
+    { "id": "cat-life",    "name": "Personal",       "color": "#C97A3D" },
+    { "id": "cat-health",  "name": "Health",         "color": "#6B4E71" },
+    { "id": "cat-study",   "name": "Learning",       "color": "#3E6E8E" },
+    { "id": "cat-social",  "name": "Social",         "color": "#B5495B" }
+  ],
+
+  "events": [
+    {
+      "id": "evt-1",
+      "title": "Team standup",
+      "date": "2026-07-14",
+      "start": "09:00",
+      "end": "09:15",
+      "allDay": false,
+      "categoryId": "cat-work",
+      "notes": "Quick sync on sprint progress.",
+      "repeat": "daily"
+    },
+    {
+      "id": "evt-2",
+      "title": "Deep work block",
+      "date": "2026-07-14",
+      "start": "10:00",
+      "end": "12:30",
+      "allDay": false,
+      "categoryId": "cat-work",
+      "notes": "No meetings — writing the quarterly plan.",
+      "repeat": "none"
+    },
+    {
+      "id": "evt-3",
+      "title": "Gym",
+      "date": "2026-07-14",
+      "start": "17:30",
+      "end": "18:30",
+      "allDay": false,
+      "categoryId": "cat-health",
+      "notes": "Legs day.",
+      "repeat": "weekly"
+    },
+    {
+      "id": "evt-4",
+      "title": "Read: Design of Everyday Things",
+      "date": "2026-07-15",
+      "start": "20:00",
+      "end": "21:00",
+      "allDay": false,
+      "categoryId": "cat-study",
+      "notes": "",
+      "repeat": "none"
+    },
+    {
+      "id": "evt-5",
+      "title": "Dinner with Priya",
+      "date": "2026-07-16",
+      "start": "19:00",
+      "end": "21:00",
+      "allDay": false,
+      "categoryId": "cat-social",
+      "notes": "That new momo place near Patan.",
+      "repeat": "none"
+    },
+    {
+      "id": "evt-6",
+      "title": "Dentist appointment",
+      "date": "2026-07-17",
+      "start": "11:00",
+      "end": "12:00",
+      "allDay": false,
+      "categoryId": "cat-health",
+      "notes": "",
+      "repeat": "none"
+    },
+    {
+      "id": "evt-7",
+      "title": "Family trip",
+      "date": "2026-07-18",
+      "start": "00:00",
+      "end": "23:59",
+      "allDay": true,
+      "categoryId": "cat-life",
+      "notes": "Weekend trip to Nagarkot.",
+      "repeat": "none"
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian — a ledger for your time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Brand -->
+  <div class="brand">
+    <div class="brand-mark"></div>
+    <div>
+      <div class="brand-name">Meridian</div>
+      <div class="brand-tag">time, kept honestly</div>
+    </div>
+  </div>
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="nav-cluster">
+      <button class="icon-btn" id="btnPrev" title="Previous" aria-label="Previous">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="icon-btn" id="btnNext" title="Next" aria-label="Next">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="btn-today" id="btnToday">Today</button>
+    </div>
+    <div class="period-title" id="periodTitle">—</div>
+
+    <div class="view-switch" id="viewSwitch">
+      <button data-view="month" class="active">Month</button>
+      <button data-view="week">Week</button>
+      <button data-view="day">Day</button>
+      <button data-view="insights">Insights</button>
+      <button data-view="guide">Guide</button>
+    </div>
+
+    <button class="btn-new" id="btnNew">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      New entry
+    </button>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="mini-cal">
+      <div class="mini-cal-head">
+        <span id="miniLabel">—</span>
+        <div class="mini-cal-nav">
+          <button id="miniPrev" aria-label="Previous month">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button id="miniNext" aria-label="Next month">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="mini-grid" id="miniGrid"></div>
+    </div>
+
+    <div class="side-section">
+      <div class="side-heading">Today's ledger</div>
+      <div class="today-ledger">
+        <div class="today-ledger-total" id="todayTotal">0h 0m</div>
+        <div class="today-ledger-label">logged today</div>
+        <div class="ledger-stack" id="todayStack"></div>
+      </div>
+    </div>
+
+    <div class="side-section">
+      <div class="side-heading">Categories</div>
+      <div class="cat-list" id="catList"></div>
+    </div>
+
+    <div class="sidebar-footer">
+      <button class="link-btn" id="btnExport">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Export data (.json)
+      </button>
+      <button class="link-btn" id="btnImport">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 21V9m0 0l-4 4m4-4l4 4M4 7V5a2 2 0 012-2h12a2 2 0 012 2v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Import data (.json)
+      </button>
+      <input type="file" id="fileImport" accept="application/json" hidden>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+
+    <!-- Month view -->
+    <div class="view active" id="view-month">
+      <div class="month-grid" id="monthGrid"></div>
+    </div>
+
+    <!-- Week view -->
+    <div class="view" id="view-week">
+      <div class="timegrid-wrap">
+        <div class="allday-row" id="weekAllDay" style="grid-template-columns: 56px repeat(7, 1fr);"></div>
+        <div class="timegrid-header" id="weekHeader" style="grid-template-columns: 56px repeat(7, 1fr);"></div>
+        <div class="timegrid-body" id="weekBody" style="grid-template-columns: 56px repeat(7, 1fr);"></div>
+      </div>
+    </div>
+
+    <!-- Day view -->
+    <div class="view" id="view-day">
+      <div class="day-layout">
+        <div class="timegrid-wrap">
+          <div class="allday-row" id="dayAllDay" style="grid-template-columns: 56px 1fr;"></div>
+          <div class="timegrid-header" id="dayHeader" style="grid-template-columns: 56px 1fr;"></div>
+          <div class="timegrid-body" id="dayBody" style="grid-template-columns: 56px 1fr;"></div>
+        </div>
+        <div class="day-ledger-panel" id="dayLedgerPanel"></div>
+      </div>
+    </div>
+
+    <!-- Insights view -->
+    <div class="view" id="view-insights">
+      <div class="insights-wrap" id="insightsWrap"></div>
+    </div>
+
+    <!-- Guide view -->
+    <div class="view" id="view-guide">
+      <div class="guide-wrap">
+
+        <div class="guide-hero">
+          <div class="eyebrow">Guide</div>
+          <h1>How Meridian keeps your ledger</h1>
+          <p>Meridian is a calendar built around one idea: your day is worth accounting for. Every entry you log adds to a running ledger of where your hours actually go — not just what's booked ahead of time, like a typical calendar, but what was really spent.</p>
+          <div class="guide-nav">
+            <a href="#g-views">Views</a>
+            <a href="#g-entries">Creating entries</a>
+            <a href="#g-categories">Categories</a>
+            <a href="#g-ledger">The time ledger</a>
+            <a href="#g-insights">Insights</a>
+            <a href="#g-data">Your data</a>
+          </div>
+        </div>
+
+        <div class="guide-section" id="g-views">
+          <div class="num">01</div>
+          <h2>Three ways to look at your time</h2>
+          <p><strong>Month</strong> gives you the shape of a month at a glance — good for spotting busy weeks and open stretches. <strong>Week</strong> lays your days side by side on an hourly grid, so you can see how one day's schedule compares to the next. <strong>Day</strong> zooms into a single day's hourly grid with a running ledger beside it, tallying exactly how those hours split across categories.</p>
+          <p>Use <code>Prev</code> / <code>Next</code> in the top bar to move through time, or jump back to <code>Today</code> at any point. The small calendar in the sidebar also jumps straight to any date.</p>
+        </div>
+
+        <div class="guide-section" id="g-entries">
+          <div class="num">02</div>
+          <h2>Creating and editing entries</h2>
+          <p>Click <strong>New entry</strong>, or click directly on a day or a time slot, to open the entry form. Give it a title, a date, a start and end time (or mark it all-day), and a category. Entries can also repeat daily or weekly, which is handy for standing commitments like a gym session or a recurring meeting.</p>
+          <p>To edit or delete an existing entry, click it wherever it appears — in the month grid, the week or day view, and update it from the same form.</p>
+        </div>
+
+        <div class="guide-section" id="g-categories">
+          <div class="num">03</div>
+          <h2>Categories &amp; colors</h2>
+          <p>Every entry belongs to a category, and every category has its own color, so a glance at your week tells you the mix of work, health, learning, and everything else. Toggle a category off in the sidebar to hide it temporarily — useful when you want to see only one slice of your time.</p>
+          <div class="guide-card">
+            <div class="swatch-row" id="guideSwatches"></div>
+          </div>
+        </div>
+
+        <div class="guide-section" id="g-ledger">
+          <div class="num">04</div>
+          <h2>The time ledger</h2>
+          <p>Underneath each day in month view, and beside each day in day view, you'll see a thin stacked bar. That's the ledger stripe: it's proportioned to how the tracked hours of that day split across your categories, so a day that was mostly work will show mostly pine-green, and a day split between health and study will show both colors side by side.</p>
+          <p>It's a deliberately small, quiet detail — the point is to make the shape of your time visible without needing to open anything.</p>
+        </div>
+
+        <div class="guide-section" id="g-insights">
+          <div class="num">05</div>
+          <h2>Insights</h2>
+          <p>The Insights page totals your tracked hours for the current month: a breakdown by category, and a bar for every day so you can see which days ran heaviest. It's meant for a quick weekly or monthly check-in, not a full analytics suite — just enough to notice patterns.</p>
+        </div>
+
+        <div class="guide-section" id="g-data">
+          <div class="num">06</div>
+          <h2>Your data, and how it's stored</h2>
+          <p>Meridian keeps everything — categories and entries — in your browser's local storage, under one key, so it's there the next time you open this file, on this device, in this browser. Nothing is sent anywhere.</p>
+          <p>Because it's local to one browser, it's worth backing up. Use <strong>Export data</strong> in the sidebar to download a plain <code>.json</code> file with everything in it; use <strong>Import data</strong> to load one back in, whether that's a backup or a fresh starting point. The shape of that file looks like this:</p>
+          <div class="guide-card">
+<pre>{
+  "categories": [
+    { "id": "cat-work", "name": "Work", "color": "#2F6D5B" }
+  ],
+  "events": [
+    {
+      "id": "evt-1",
+      "title": "Deep work block",
+      "date": "2026-07-14",
+      "start": "10:00",
+      "end": "12:30",
+      "allDay": false,
+      "categoryId": "cat-work",
+      "notes": "",
+      "repeat": "none"
+    }
+  ]
+}</pre>
+          </div>
+          <p>If you ever want to reset, import the original <code>data.json</code> that shipped alongside this app.</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Entry modal -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">New entry</h3>
+      <button class="modal-close" id="btnCloseModal" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="fTitle">Title</label>
+        <input type="text" id="fTitle" placeholder="What are you doing?">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="fDate">Date</label>
+          <input type="date" id="fDate">
+        </div>
+        <div class="field check-row" style="align-self:flex-end; padding-bottom:8px;">
+          <input type="checkbox" id="fAllDay">
+          <label for="fAllDay" style="text-transform:none; font-weight:500; letter-spacing:0;">All day</label>
+        </div>
+      </div>
+      <div class="field-row" id="timeRow">
+        <div class="field">
+          <label for="fStart">Start</label>
+          <input type="time" id="fStart">
+        </div>
+        <div class="field">
+          <label for="fEnd">End</label>
+          <input type="time" id="fEnd">
+        </div>
+      </div>
+      <div class="field">
+        <label>Category</label>
+        <div class="cat-picker" id="catPicker"></div>
+      </div>
+      <div class="field">
+        <label for="fRepeat">Repeats</label>
+        <select id="fRepeat">
+          <option value="none">Does not repeat</option>
+          <option value="daily">Daily</option>
+          <option value="weekly">Weekly</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fNotes">Notes</label>
+        <textarea id="fNotes" placeholder="Optional details..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-danger" id="btnDelete">Delete</button>
+      <div class="footer-right">
+        <button class="btn-ghost" id="btnCancel">Cancel</button>
+        <button class="btn-primary" id="btnSave">Save entry</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
